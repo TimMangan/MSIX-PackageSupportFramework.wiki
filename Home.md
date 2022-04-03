@@ -2,7 +2,7 @@ Welcome to the **TimMangan/MSIX-PackageSupportFramework** wiki! This wiki provid
 
  ![PsfLogo](https://user-images.githubusercontent.com/19534997/151001486-af6b65de-9046-4b23-9112-4916a844e81c.png)
 
-The PSF is a collection of software used when (re)packaging software originally developed as Win32 or Dot Net Framework based applications into MSIX when that software requires remediation to be able to work correctly from inside the MSIX container without modification to the source code of the original application.
+The PSF is a collection of software used when (re)packaging software originally developed as Win32 or Dot Net Framework based applications into MSIX in situations where that software requires remediation to be able to work correctly from inside the MSIX container without modification to the source code of the original application.
 
 This fork of the PSF comes from the original Microsoft open-source project of the same name, which (unfortunately) is not being well maintained any more. This fork appears to be the active fork used in a variety of my own tools but is ingested in some way in other third-party tools used for (re)packaging.
 
