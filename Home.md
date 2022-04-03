@@ -1,5 +1,6 @@
 Welcome to the **TimMangan/MSIX-PackageSupportFramework** wiki! This wiki provides documentation on this fork's version of the PSF.
 
+ ![PsfLogo](https://user-images.githubusercontent.com/19534997/151001486-af6b65de-9046-4b23-9112-4916a844e81c.png)
 
 The Package Support Framework (or PSF for short) is a collection of software used when (re)packaging software originally developed as Win32 or Dot Net Framework based applications into MSIX when that software requires remediation to be able to work correctly from inside the MSIX container without modification to the source code of the original application.
 
