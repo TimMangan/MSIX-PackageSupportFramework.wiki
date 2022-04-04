@@ -1,3 +1,5 @@
+SysInternals DebugView may be used when the PSF is present.  It typically is useful to diagnose launching issues, including any scripts requested to be run by the launcher.  Separately, debugging may also be accomplished with PsfTraceFixup/PsfMonitor or with SystemInternals Process Monitor.
+
 The PSF is written to output information in certain situations to the debug console port.  This information is easily viewed by running the SystemInternals tool '_DebugView_'.  DebugView is typically run from outside of the container to monitor what the PSF is doing. Other software also uses the debug port and their events may be intermixed with those of the PSF, but the PSF entries are generally recognizable once you have viewed some of it.  For example, the Microsoft AppInstaller GUI used to install UWP/MSIX packages emits events to this port.
 
 The primary use of debugging an MSIX package that contains the PSF is to monitor the actions of PsfLauncher.  PsfLauncher always emits logging information about its activities to the debug console port.  The PsfRuntime dll, which is used in PsfLauncher and target application processes also always emit logging information about their startup and the launching of any child processes.
@@ -19,3 +21,5 @@ Keep in mind that the information emitted will vary from time to time as the PSF
 > * Line 27 indicates that the config.json file has been read by this new process, and that the processes section has found a match in the file that contains the desired configuration.
 > * Lines 28-32 show the additional fixups being loaded in.
 > * In the release build, only the start of additional processes inside the container, new threads being added or removed from managed processes, and some final messages from the PsfLauncher process (as it shuts down after the target application completes), should appear from the PSF.
+
+**Note:** If PsfTraceFixup is included in the package and configured to emit to the debug console port, that information is also shown with DebugView.  It is recommended to configure PsfTraceFixup to emit to the Windows Event Logs and use PsfMonitor instead, as a single line of output in PsfMonitor equates to about 20 events in DebugView.
