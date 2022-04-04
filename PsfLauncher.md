@@ -74,5 +74,8 @@ Similarly, the Start Menu items in Windows 10 do not support specification of a 
 ## Support for Process launch and Shell launch
 Although Windows 10 Start Menu items may not be files, by using PsfLauncher we can use the shell launch method to get an appropriate client side application to open the file.  This is shown in the previous json for PSFLAUNCHERTWO.  When the launcher sees that the executable file is not an exe file, it will look up the default program for that file type on the end-user system.  It will then use a technique to perform a shell launch and force the resulting program to run inside this container, if possible. Some of the shell launch apps might be AppX based, so starting those inside this container won't be possible for those and the app will be externally started for the file instead.  This might not always work, but it is the best we can do.
 
+## About PsfLauncher and Processes needing elevation
+xxx
+
 ## Configuring PsfLauncher to start a Monitor
 A 'monitor' ...
