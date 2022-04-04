@@ -67,5 +67,12 @@ The config.json file for this package might have an applications section such as
   ],
 ```
 
+Although Start Menu items in Windows 10 do not currently support arguments, Microsoft is considering adding them.  Until then, the launcher is the only way to specify command line arguments to the target application, and this is done in the arguments field of the json configuration of our launcher.
+
+Similarly, the Start Menu items in Windows 10 do not support specification of a working directory of the target application and will always start the app with the System32 folder as the working directory. This may be overridden in the workingDirectory field of the json configuration for our launcher. To make this work like the native lnk files, if the workingDirectory item of the json configuration is left blank, the folder that contains the ultimate target file will be used.
+
 ## Support for Process launch and Shell launch
-Although Windows 10 Start Menu items may not be files, by using PsfLauncher we can use the shell launch method to get an appropriate client side application to open the file.  This is shown in the previous json for PSFLAUNCHERTWO.  When the launcher sees that the executable file is not an exe file, it will look up the default program for that file type on the end-user system.  It will then use a technique to perform a shell launch and force the resulting program to run inside this container (if possible).
+Although Windows 10 Start Menu items may not be files, by using PsfLauncher we can use the shell launch method to get an appropriate client side application to open the file.  This is shown in the previous json for PSFLAUNCHERTWO.  When the launcher sees that the executable file is not an exe file, it will look up the default program for that file type on the end-user system.  It will then use a technique to perform a shell launch and force the resulting program to run inside this container, if possible. Some of the shell launch apps might be AppX based, so starting those inside this container won't be possible for those and the app will be externally started for the file instead.  This might not always work, but it is the best we can do.
+
+## Configuring PsfLauncher to start a Monitor
+A 'monitor' ...
