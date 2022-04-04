@@ -20,7 +20,8 @@ PsfLauncher supports the following remediations:
 
 The PsfLauncher can also inject any of the following Fixups dlls into the target application.  This injection occurs prior to the application being allowed to run and offers a variety of intercepts into well-known Windows API calls to affect the behavior of the app when running in the container.
 
-More information on PsfLauncher in the wiki [PsfLauncher](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/PsfLauncher)
+More information on PsfLauncher in the wiki [PsfLauncher](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/PsfLauncher) page.
+
 ## PsfTraceFixup
 PsfTraceFixup provides for logging of the well-known API calls that the application makes.  The specific calls that are intercepted for this logging line up with the calls intercepted by other fixup types.  This fixup is used without other fixups to help detect what fixups are required.  When used in EventLog mode, the fixup output may be viewed in a convenient monitor also started by PsfLauncher (PsfMonitor).
 
