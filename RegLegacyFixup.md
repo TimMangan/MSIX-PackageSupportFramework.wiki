@@ -11,10 +11,10 @@ These calls are the intercepted functions for the first rule type:
 > * RegOpenKeyTransacted
 
 While these calls are the intercepted functions for the second rule type:
-* RegDeleteKey
-* RegDeleteKeyEx
-* RegDeleteKeyTransacted
-* RegDeleteValue
+> * RegDeleteKey
+> * RegDeleteKeyEx
+> * RegDeleteKeyTransacted
+> * RegDeleteValue
 
 Traditional applications were allowed full control over registry keys and items located in the HKCU hive.  This includes not only read and write permissions, but deletion, change of ownership, and other advanced and special permissions.  Under MSIX, the HKLM hive only supports calls requesting Read accesses.  Originally, this also applied to the HKCU, however the MSIX runtime was updated in the Windows 10 2004 (20H1) release to allow support for requests for Read and Write.  Any calls to the registry keys/items defined in the container registry requiring other access permissions will result in an Access Denied error return.
 
