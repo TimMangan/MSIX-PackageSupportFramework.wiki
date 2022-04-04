@@ -4,7 +4,7 @@ Welcome to the **TimMangan/MSIX-PackageSupportFramework** wiki! This wiki provid
 
 The PSF is a collection of software used when (re)packaging software originally developed as Win32 or Dot Net Framework based applications into MSIX in situations where that software requires remediation to be able to work correctly from inside the MSIX container without modification to the source code of the original application.
 
-This fork of the PSF comes from the original Microsoft open-source project of the same name, which (unfortunately) is not being well maintained any more. This fork appears to be the active fork used in a variety of my own tools but is ingested in some way in other third-party tools used for (re)packaging.
+This fork of the PSF comes from the original Microsoft open-source project of the same name, which (unfortunately) is not being well maintained any more. This fork is the active fork used in a variety of my own tools, such as '_PsfTooling_' and '_TMEditX_', but is also ingested in one way or another by some of the other third-party tools used for (re)packaging.
 
 The PSF consists of a Launcher application, and a number of Fixup dlls that each offer different kinds of remediation support.
 
@@ -64,7 +64,7 @@ More information on WaitForDebuggerFixup in the wiki [WaitForDebuggerFixup](http
 
 # More Links in this Wiki:
 ## Psf and 32/64 bit components
-The PsfLauncher exe file and PSF dll files are available in both 32 and 64-bit versions.  The version used must match the 'bitness' of the target application.  As files, they are provided with names including X86 and X64 as the base of the filename, such as 'FileRedirectionFixupX86.dll'. There is also a PsfRunX**.exe in both bitnesses which is helpful when a process of one flavor launches an exe of the other (32 to 64 or visa-versa).   The exception components in both flavors PsfMonitor.exe which is provided as an 'AnyCPU' program.
+The PsfLauncher exe file and PSF dll files are available in both 32 and 64-bit versions.  The version used must match the '_bitness_' of the target application.  As files, they are provided with names including X86 and X64 as the base of the filename, such as 'FileRedirectionFixupX86.dll'. There is also a PsfRunX**.exe in both bitnesses which is helpful when a process of one flavor launches an exe of the other (32 to 64 or visa-versa).   The exception components in both flavors PsfMonitor.exe which is provided as an '_AnyCPU_' program.
 
 MSIX packages may not have two applications as entry-points using the same name.  Thus it is normal to rename the PsfLauncherX**.exe program in your package.  A common form of the name will be PsfLauncher1.exe, PsfLauncher2.exe, etc.
 
