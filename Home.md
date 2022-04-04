@@ -6,7 +6,10 @@ The PSF is a collection of software used when (re)packaging software originally 
 
 This fork of the PSF comes from the original Microsoft open-source project of the same name, which (unfortunately) is not being well maintained any more. This fork is the active fork used in a variety of my own tools, such as '_PsfTooling_' and '_TMEditX_', but is also ingested in one way or another by some of the other third-party tools used for (re)packaging.
 
-While the PSF is available in source form for developers needing something special, there are also prebuilt releases versions which are more commonly used.  IT Professionals looking to repackage existing software should also look for third party tooling that will ease the process of injecting and configuring the PSF into your package for you, although this wiki may prove invaluable to understand and tweak what you get out of those tools.
+While the PSF is available in a variety of forms:
+* Source code form for developers needing something special.
+* Prebuilt binary release versions, available from the right side of the Code page of this repository, which are more commonly used.
+* IT Professionals looking to repackage existing software should also look for third party tooling that will ease the process of injecting and configuring the PSF into your package for you, although this wiki may prove invaluable to understand and tweak what you get out of those tools.
 
 The PSF consists of a Launcher application, and a number of Fixup dlls that each offer different kinds of remediation support.
 
