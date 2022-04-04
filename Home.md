@@ -64,10 +64,12 @@ More information on WaitForDebuggerFixup in the wiki [WaitForDebuggerFixup](http
 
 # More Links in this Wiki:
 ## Psf and 32/64 bit components
-To be Provided.
+The PsfLauncher exe file and PSF dll files are available in both 32 and 64-bit versions.  The version used must match the 'bitness' of the target application.  As files, they are provided with names including X86 and X64 as the base of the filename, such as 'FileRedirectionFixupX86.dll'. There is also a PsfRunX**.exe in both bitnesses which is helpful when a process of one flavor launches an exe of the other (32 to 64 or visa-versa).   The exception components in both flavors PsfMonitor.exe which is provided as an 'AnyCPU' program.
 
-## Psf files that are added to your package
-To be Provided.
+MSIX packages may not have two applications as entry-points using the same name.  Thus it is normal to rename the PsfLauncherX**.exe program in your package.  A common form of the name will be PsfLauncher1.exe, PsfLauncher2.exe, etc.
+
+## Additional PSF files that may be added to your package
+To be Provided. This is about some of those scripting files.
 
 ## The PSF Config.Json File
 Actions taken by the PsfLauncher are controlled through a JSON based configuration file named "config.json". This file may be placed anywhere in the package, however either the root folder of the package or the folder where the primary application is are preferred. Only one copy of the file is allowed, no matter how many launchers are in the package.
