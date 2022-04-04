@@ -4,6 +4,10 @@ Applications typically use the Windows API '_LoadLibrary_' to load dlls into the
 
 This fixup will intercept the '_LoadLibrary_' calls made by the application to first consult for registration of dll paths in the config.json file and loading them using the full path. 
 
+There are several reasons that an application running from inside a MSIX package might not find dlls where the original application had no such problem.  This includes a difference in the application working directory, App Paths registration not being transferred to the AppXManifest, and changes to the Path environment variable not being transferred.  This fixup provides a simple way to ensure that dlls in the package are located (potentially with less overhead than even the original application running outside of the container).  
+
+While this fixup was originally the only available solution to dlls not being found in the MSIX package outside of rewriting the application, since then extensions to the PSF and the MSIX AppXManifest have been added. The PsfLauncher has an expanded configuration that may be used to restore the working directory. More recently the AppXManifest extension uap6:LoaderSearchPathOverride can be used to define additional folders that will be used in the LoadLibrary call, although as this is applied at the package level, packages with multiple dlls with the same name and different bitness may still have issues and this extension is not available on older versions of Windows 10.
+
 It is possible to specify the configuration of this fixup to address a single dll that is causing a problem, however it is reasonable for tooling that creates packages with the PSF to automatically find and add all dlls in the package into this configuration.
 
 The configuration for this fixup includes a setting, '_forcePackageDllUse_', that is used to determine if these paths should be checked from this configuration path before passing through the original call or after.  The normal use is to set this directive to true.
