@@ -75,7 +75,44 @@ Similarly, the Start Menu items in Windows 10 do not support specification of a 
 Although Windows 10 Start Menu items may not be files, by using PsfLauncher we can use the shell launch method to get an appropriate client side application to open the file.  This is shown in the previous json for PSFLAUNCHERTWO.  When the launcher sees that the executable file is not an exe file, it will look up the default program for that file type on the end-user system.  It will then use a technique to perform a shell launch and force the resulting program to run inside this container, if possible. Some of the shell launch apps might be AppX based, so starting those inside this container won't be possible for those and the app will be externally started for the file instead.  This might not always work, but it is the best we can do.
 
 ## About PsfLauncher and Processes needing elevation
-xxx
+When the target application contains an internal or external manifest file requesting elevation (such as RequireAdministrator or HighestAvailable), the PSFLauncher must be elevated first.  The PsfLauncher does not include an internal manifest, but you may add an external manifest file in the package to request that elevation. See the "**About PsfLauncher and Processes needing elevation**" section of [PsfLauncher Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/PsfLauncher#readme) for more information.
 
 ## Configuring PsfLauncher to start a Monitor
-A 'monitor' ...
+A 'monitor' is a program to be started by the launcher before the target program is started.  The most common use of this launcher feature is to start PsfMonitor because the target process will be using PsfTraceFixup.  But this monitor program may be any secondary program that you need to start.  The launcher starts this program and waits a few seconds for it to initialize before starting the target app.
+
+Here is an example of the PsfLauncher configuration for that use:
+
+```json
+"applications": [
+  {
+      "id": "PSFLAUNCHERSixFour",
+      "executable": "PrimaryApp.exe",
+      "arguments": "/AddedArg"
+      "workingDirectory": "",
+      "monitor": {
+          "executable": "PsfMonitor.exe",
+          "arguments": "",
+          "asadmin": true,
+      }
+  }
+],
+```
+## Scripting
+The PsfLauncher also supports the configuration of scripts that may be run in conjunction of the target application.  There are two triggers that are available to run a script, and up to one script may be run at each trigger.  These events are:
+
+> * StartScript - runs prior to starting the target application.
+> * EndScript - runs after the target application exits.
+
+The script to be run must be a PowerShell PS1 file, and it will be run by a PSF provided wrapper PowerShell script so that the requested PS1 script will be run inside the container.
+
+[TODO: More...]
+
+
+
+
+## Special Variables available in the PsfLauncher configuraton
+It is sometimes necessary to specify file paths in the various fields of the application record that configures PsfLauncher.  This can include the arguments field for the target application, argument field for the monitor, or argument field of scripts.
+
+The two special variables are:
+> * %MsixPackageRoot% - which resolves to the location of the package root (typically "C:\Program Files\WindowsApps\PackageFamilyName").
+> * %MsixWritablePackageRoot% - which resolves to the location that the FileRedirectionFramework will redirect for copy-on-access and copy-on-write (typically "%LocalAppData%\packages\PackageFamilyName\LocalCache\Microsoft\WritablePackageRoot").
