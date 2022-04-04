@@ -18,8 +18,8 @@ To use the PSF in an MSIX package, the PsfLauncher must be made as the entry poi
 
 PsfLauncher supports the following remediations:
 > * Adds support for parameters that might be used in an original shortcut (lnk) that are not directly available in MSIX:
-> * * Command line arguments to the target application.
-> * * Specifying the Working Directory for the target process (which is changed to the System32 folder under MSIX by default)
+> > * Command line arguments to the target application.
+> > * Specifying the Working Directory for the target process (which is changed to the System32 folder under MSIX by default)
 > * Allows for start/end of application scripts, which may be used for client-side configuration of the application. MSIX does not support any kind of client-side scripting to be performed at installation time.
 > * Allows for the specification of a monitor program to be run prior to the application.  This is used in debugging in conjunction with the PsfTrace fixup.
 
