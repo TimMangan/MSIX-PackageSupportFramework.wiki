@@ -84,4 +84,4 @@ To be Provided. This is about some of those scripting files.
 ## The PSF Config.Json File
 Actions taken by the PsfLauncher are controlled through a JSON based configuration file named "config.json". This file may be placed anywhere in the package, however either the root folder of the package or the folder where the primary application is are preferred. Only one copy of the file is allowed, no matter how many launchers are in the package.
 
-More information on WaitForDebuggerFixup in the wiki [WaitForDebuggerFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/WaitForDebuggerFixup) page.
+More information on Config.Json in the wiki [Config.json](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/config.json) page as well as wiki pages on the individual components that use the file.
