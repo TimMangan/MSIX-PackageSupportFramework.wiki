@@ -111,9 +111,34 @@ If an end script it requested, it will begin after the target application exits.
 
 Both scripts may also have arguments, and an option to show or hide the script window is also provided.  While the json syntax also supports a field to specify if the script should run inside or outside the container, this field is currently ignored, and all scripts will run inside the container.
 
-[TODO add example]
+Here is an example of an application configuration that uses scripts.
 
-
+```json
+"applications": [
+    {
+      "id": "Sample",
+      "executable": "Sample.exe",
+      "workingDirectory": "",
+      "stopOnScriptError": false,
+      "scriptExecutionMode": "-ExecutionPolicy Bypass",
+	  "startScript":
+	  {
+		"waitForScriptToFinish": true,
+		"timeout": 30000,
+		"runOnce": true,
+		"showWindow": false,
+		"scriptPath": "PackageStartScript.ps1",
+		"waitForScriptToFinish": true
+		"scriptArguments": "%MsixWritablePackageRoot%\\VFS\LocalAppData\\Vendor",
+	  },
+	  "endScript":
+	  {
+		"scriptPath": "\\server\scriptshare\\RunMeAfter.ps1",
+		"scriptArguments": "ThisIsMe.txt"
+	  }
+    }
+  ],
+```
 
 ## Special Variables available in the PsfLauncher configuration
 It is sometimes necessary to specify file paths in the various fields of the application record that configures PsfLauncher.  This can include the arguments field for the target application, argument field for the monitor, or argument field of scripts.
