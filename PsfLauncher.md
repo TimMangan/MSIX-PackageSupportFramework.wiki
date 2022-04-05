@@ -105,12 +105,17 @@ The PsfLauncher also supports the configuration of scripts that may be run in co
 
 The script to be run must be a PowerShell PS1 file, and it will be run by a PSF provided wrapper PowerShell script so that the requested PS1 script will be run inside the container.
 
-[TODO: More...]
+If a start script is requested, it will begin before the target application.  The script configuration may request that the application start immediately ( "wait"=false ) or it can wait for the script to complete ( "wait"=true ).  If a wait is requested, a maximum wait time field, in milliseconds may be given.  Note that setting the wait with a timeout of 0 means to wait for 0 milliseconds, not wait forever. If a wait is requested, there is an additional rollback field set to true means that the target application will not be started unless the script returns with a exit code of 0. There is no list for alternative exit codes.
+
+If an end script it requested, it will begin after the target application exits.  No wait is possible on this script and an error code for rollback is not supported.
+
+Both scripts may also have arguments, and an option to show or hide the script window is also provided.  While the json syntax also supports a field to specify if the script should run inside or outside the container, this field is currently ignored, and all scripts will run inside the container.
+
+[TODO add example]
 
 
 
-
-## Special Variables available in the PsfLauncher configuraton
+## Special Variables available in the PsfLauncher configuration
 It is sometimes necessary to specify file paths in the various fields of the application record that configures PsfLauncher.  This can include the arguments field for the target application, argument field for the monitor, or argument field of scripts.
 
 The two special variables are:
