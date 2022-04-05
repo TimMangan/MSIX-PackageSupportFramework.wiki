@@ -129,11 +129,11 @@ Here is an example of an application configuration that uses scripts.
 		"showWindow": false,
 		"scriptPath": "PackageStartScript.ps1",
 		"waitForScriptToFinish": true
-		"scriptArguments": "%MsixWritablePackageRoot%\\VFS\LocalAppData\\Vendor",
+		"scriptArguments": "%MsixWritablePackageRoot%\\VFS\\LocalAppData\\Vendor",
 	  },
 	  "endScript":
 	  {
-		"scriptPath": "\\server\scriptshare\\RunMeAfter.ps1",
+		"scriptPath": "\\server\\scriptshare\\RunMeAfter.ps1",
 		"scriptArguments": "ThisIsMe.txt"
 	  }
     }
