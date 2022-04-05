@@ -116,7 +116,7 @@ Here is an example of an application configuration that uses scripts.
 ```json
 "applications": [
     {
-      "id": "Sample",
+      "id": "PSFLAUNCHEROne",
       "executable": "Sample.exe",
       "workingDirectory": "",
       "stopOnScriptError": false,
