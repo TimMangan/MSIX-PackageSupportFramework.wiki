@@ -146,3 +146,6 @@ It is sometimes necessary to specify file paths in the various fields of the app
 The two special variables are:
 > * %MsixPackageRoot% - which resolves to the location of the package root (typically "C:\Program Files\WindowsApps\PackageFamilyName").
 > * %MsixWritablePackageRoot% - which resolves to the location that the FileRedirectionFramework will redirect for copy-on-access and copy-on-write (typically "%LocalAppData%\packages\PackageFamilyName\LocalCache\Microsoft\WritablePackageRoot").
+
+## More Information
+More Information on PsfLauncher may be found in the [PsfLauncher Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/PsfLauncher#readme) page.
