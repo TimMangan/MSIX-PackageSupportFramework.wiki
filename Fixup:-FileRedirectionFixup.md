@@ -11,35 +11,14 @@ When the FRF is used, as files are accessed by the application, an evaluation wi
 The FRF intercepts calls to Open and Find folders and files, however, it does not need to intercept the read/write/close associated with that file access and the intercepted call returns a handle to the application which is then used for those operations, ensuring that the activity will also affect the redirected file without additional interceptions.
 
 The FRF currently targets the following Windows API Calls:
-> * CopyFile
-> * CopyFileEx
-> * CopyFIle2
-> * CreateDirectory
-> * CreateDirectoryEx
-> * CreateHardLink
-> * CreateSymbolicLink
-> * DeleteFile
-> * FindClose
-> * FindFirstFile
-> * FindFirstFileEx
-> * FindNextFile
-> * GetFileAttributes
-> * GetFileAttributesEx
-> * GetPrivateProfileInt
-> * GetPrivateProfileSection
-> * GetPrivateProfileSectionNames
-> * GetPrivateProfileString
-> * GetPrivateProfileStruct
-> * MoveFile
-> * MoveFileEx
-> * RemoveDirectory
-> * ReplaceFile
-> * SearchPath
-> * SetFileAttributes
-> * GetCurrentDirectory
-> * SetCurrentDirectory
-> * WritePrivateProfileString
-> * WritePrivateProfileStruct
+| API | API | API | API | API |
+|-------|-----------|-------|--------|--------|
+| CopyFile | CopyFileEx | CopyFile2 | CreateDirectory | CreateDirectoryEx |
+| CreateHardLink | CreateSymbolicLink | DeleteFile | FindClose | FindFirstFile |
+| FindFirstFileEx | FindNextFile | GetFileAttributes | GetFileAttributesEx |  |
+| GetPrivateProfileInt | GetPrivateProfileSection | GetPrivateProfileSectionNames | GetPrivateProfileString | GetPrivateProfileStruct |
+| MoveFile | MoveFileEx | RemoveDirectory | ReplaceFile | SearchPath |
+| SetFileAttributes | GetCurrentDirectory | SetCurrentDirectory | WritePrivateProfileString | WritePrivateProfileStruct |
 
 When Microsoft originally wrote the FRF, they assumed that an application might have just a single file or two that needs the fixup.  Therefore, they created an overly complicated configuration that allows you to target just that one or two things.  Our experience with running older applications in MSIX is that they tend to have a lot of different file issues and attempting to identify and target precision configurations is overly tedious as it is a serial process to find each and every process.
 
@@ -210,6 +189,48 @@ A summary of the processes section of the above example is:
     > * `knownFolders` is for calls made using paths of known locations (often documented in developer docs as KnownFolderIDs).  These known folders are identified often with the names used in VFS folders, however additional GUIDs are also referenced instead of by name.
 > * The `packageRelative` entry includes an exclusion entry for typical file types that we want to exempt from copy-on-access.  These are generally binary components that should not be modified ever.
 > * The `knownFolders` entry includes exclusion entries for folder locations we typically do not want to redirect, such as the Desktop folder.
+
+## Known Folders and VFS Paths
+The MSIX, and/or the FRF use the following known list of VFS Path Names and KnownFolderIDs:
+| Known VFS names in MSIX | FolderId\extra | Typical path on x64 System |
+|----------|-----|--------------|
+| AppVSystem32Catroot2 | FOLDERID_System\catroot2 | C:\Windows\System32\catroot2 |
+| AppVSystem32Catroot | FOLDERID_System\catroot | C:\Windows\SysWOW64\catroot |
+| AppVSystem32DriversEtc | FOLDERID_System\drivers\etc | C:\Windows\System32\Drivers\etc |
+| AppVSystemreDriverstore| FOLDERID_System\driverstore  | C:\Windows\System32\DriverStore |
+| AppVSystem32Logfiles | FOLDERID_System\logfiles | C:\Windows\System32\LogFiles |
+| AppVSystem32Spool | FOLDERID_System\spool | C:\Windows\System32\Spool |
+| SystemX86 | FOLDERID_SystemX86 | C:\Windows\SysWOW64 |
+| ProgramFilesCommonX86 | FOLDERID_ProgramFilesCommonX86 | C:\Program Files (x86)\Common Files |
+| ProgramFilesX86 | FOLDERID_ProgramFilesX86 | C:\Program Files (x86) |
+| SystemX64 | FOLDERID_System | C:\Windows\System32 |
+| ProgramFilesCommonX64 | FOLDERID_ProgramFilesX64| C:\Program Files\Common Files |
+| System | FOLDERID_System | C:\Windows\System32 |
+| Fonts | FOLDERID_Fonts | C:\Windows\Fonts |
+| Windows | FOLDERID_Windows| C:\Windows |
+| Common AppData | FOLDERID_ProgramData | C:\ProgramData |
+| Local AppData | FOLDERID_LocalAppData | C:\Users\UserName\AppData\Local |
+| AppData | FOLDERID_RoamingAppData | C:\Users\UserName\AppData\Roaming |
+| Common Desktop | FOLDERID_PublicDesktop | C:\ProgramData\Desktop |
+| Common Programs | FOLDERID_CommonPrograms | C:\ProgramData\Microsoft\Windows\Start Menu\Programs |
+| LOCALAPPDATALOW | FOLDERID_LocalAppDataLow | C:\Users\UserName\AppData\LocalLow |
+| | B4BFCC3A-DB2C-424C-B029-7FE99A87C641| C:\Users\UserName\Desktop |
+| | FDD39AD0-238F-46AF-ADB4-6C85480369C7 | C:\Users\UserName\Documents |
+| | 56784854-C6CB-462B-8169-88E350ACB882 | C:\Users\UserName\Contacts|
+| | 374DE290-123F-4565-9164-39C4925E467B | C:\Users\UserName\Downloads |
+| | 1777F761-68AD-4D8A-87BD-30B759FA33DD | C:\Users\UserName\Favorites |
+| | 4BD8D571-6D19-48D3-BE97-422220080E43 | C:\Users\UserName\Music |
+| | 31C0DD25-9439-4F12-BF41-7FF4EDA38722 | C:\Users\UserName\3D Objects |
+| | 2C36C0AA-5812-4B87-BFD0-4CD0DFB19B39 | ?? "OriginalImages"|
+| | 69D2CF90-FC33-4FB7-9A0C-EBB0F0FCB43C | ?? "PhotoAlumns" |
+| | 33E28130-4E1E-4676-835A-98395C3BC3BB | C:\Users\UserName\Pictures |
+| | DE92C1C7-837F-4F69-A3BB-86E631204A23 | C:\Users\UserName\PlayLists |
+| | AE50C081-EBD2-438A-8655-8A092E34987A | C:\Users\UserName\Recent |
+| | BD85E001-112E-431E-983B-7B15AC09FFF1 | C:\Users\UserName\RecordedTV |
+| | A63293E8-664E-48DB-A079-DF759E0509F7 | C:\Users\UserName\Templates|
+| | 18989B1D-99B5-455B-841C-AB7C74E4DDFC | C:\Users\UserName\Videos |
+| | [Other GUIDs](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/controls/known-folder-guids-for-file-dialog-custom-places?view=netframeworkdesktop-4.8) | Other... |
+| AppVPackageDrive | | C:\ |
 
 ## More Information
 More information on the FileRedirectionFixup may be found in the [FileRedirectionFixup Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/fixups/FileRedirectionFixup#readme) page.
