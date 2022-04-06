@@ -14,7 +14,6 @@ The configuration for this fixup includes a boolean field, `forcePackageDllUse`,
 
 The configuration for the fixup also has a list of the dlls in a field called called `relativeDllPaths`.  Each member of that list has a `name`, `filepath`, and optional `architecture` field.
 
-The configuration if further defined on the [developer description for DynamicLibraryFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/edit/develop/fixups/DynamicLibraryFixup/readme.md) page.
 
 Below is an example of a configuration which might be appropriate for a package that contains both 32 and 64 bit processes including a dll that is provided in 32 and 64 bit instances in different folders.
 
@@ -55,3 +54,6 @@ Below is an example of a configuration which might be appropriate for a package 
    }
 },
 ```
+
+## More Information
+The configuration if further defined on the [developer description for DynamicLibraryFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/edit/develop/fixups/DynamicLibraryFixup/readme.md) page.
