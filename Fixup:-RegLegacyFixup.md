@@ -22,11 +22,11 @@ The typical use of the first rule, is to modify the call accesses requested by t
 
 The typical use of the second rule is when the traditional application used the registry as a scratch space and wants to clean up after itself when shutting down.  As deletion of registry keys/values that are part of the package container registry hive are not permitted, this may also cause the application to crash or produce errors.  In faking this deletion, it is possible that the application may have issues when next run, but our experience so far indicates that this has not been an issue so far.
 
-The configuration for this fixup consists of an item called '_remediation_', which is an array of rules.  Each of these rules consists of four name/value pairs:
-> * '_type_', which defines the rule type with a value of '_ModifyKeyAccess_' or '_FakeDelete_'.
-> * '_hive_', which defines the hive '_HKCU_' or '_HKLM_'.
-> * '_patterns_', which is an array of RegEx strings to speficy the path (not including hive) to be affected.
-> * '_access_', which is a name that specifies a combination of requested access type and substituted access type. This is only used for the '_ModifyKeyAccess_' type.
+The configuration for this fixup consists of an field called `remediation`, which is an array of rules.  Each of these rules consists of four name/value pairs:
+> * `type`, which defines the rule type with a value of `ModifyKeyAccess` or `FakeDelete`.
+> * `hive`, which defines the hive with values `HKCU` or `HKLM`.
+> * `patterns`, which is an array of RegEx strings to speficy the path (not including hive) to be affected.
+> * `access`, which is a name that specifies a combination of requested access type and substituted access type. This is only used for the `ModifyKeyAccess` type.
 
 More information on the RegLegacyFixup may be found on the [Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/fixups/RegLegacyFixups#readme) page.
 
