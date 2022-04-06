@@ -77,6 +77,8 @@ Although Windows 10 Start Menu items may not be files, by using PsfLauncher we c
 ## About PsfLauncher and Processes needing elevation
 When the target application contains an internal or external manifest file requesting elevation (such as RequireAdministrator or HighestAvailable), the PSFLauncher must be elevated first.  The PsfLauncher does not include an internal manifest, but you may add an external manifest file in the package to request that elevation. See the "**About PsfLauncher and Processes needing elevation**" section of [PsfLauncher Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/PsfLauncher#readme) for more information.
 
+Although often not required, you are supposed to mark the MSIX package with the runElevated capabilities setting in the AppXManifest.
+
 ## Configuring PsfLauncher to start a Monitor
 A 'monitor' is a program to be started by the launcher before the target program is started.  The most common use of this launcher feature is to start PsfMonitor because the target process will be using PsfTraceFixup.  But this monitor program may be any secondary program that you need to start.  The launcher starts this program and waits a few seconds for it to initialize before starting the target app.
 
