@@ -24,5 +24,8 @@ While PsfTraceFixup has a number of additional configuration controls on what to
     }
 }
 ```
+## Dependencies
+PsfTraceFixup and PsfMonitor have several dependent dlls that are required to also be part of the package.
 
+## More Information
 More information on PsfTrace may be found in the [PsfTraceFixup Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/tests/fixups/TraceFixup#readme) page.
