@@ -71,7 +71,10 @@ Below is a sample `config.json` file that contains the typical configuration for
 }
 ```
 
-# More Information
+## Dependencies
+PsfTraceFixup and PsfMonitor have several dependent dlls that are required to also be part of the package.
+
+## More Information
 More information on PsfMonitor is available from the [PsfMonitor Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/PsfShimMonitor#readme) page.
 
 Information on PsfTraceFixup may be found from the wiki [PsfLauncher](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/PsfTraceFixup) page.
