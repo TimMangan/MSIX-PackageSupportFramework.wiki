@@ -32,6 +32,44 @@ The tool separates event parameters into Inputs (things requested by the app) an
 
 The tool attempts to help you understand file and registry calls that failed in ways that may be expected by the app.  Quite often apps (or other Windows APIs called by the app) will make these calls to see if such a thing is present.  These appear in the Result column as '_Expected Failure_', along with the actual return code.  These items may still be failures, as it was in the example above, so you have to consider such entries individually.  It's better than just calling it a failure outright, but discretion in interpretation is advised.
 
+Below is a sample `config.json` file that contains the typical configuration for PsfTraceFixup and PsfMonitor:
+```json
+{
+        "applications": [
+        {
+            "id": "PSFLAUNCHERSixFour",
+            "executable": "PrimaryApp.exe",
+            "arguments": "/AddedArg"
+            "workingDirectory": "",
+            "monitor": {
+                "executable": "PsfMonitor.exe",
+                "arguments": "",
+                "asadmin": true,
+   	    }
+	}
+  	],
+        "processes": [
+        {
+            "executable": "PsfLauncher.*",
+            "fixups": [
+            ]
+        },
+        {
+            "executable": "PrimaryApp$",
+            "fixups": [ 
+            { 
+                "dll": "TraceFixup64.dll",
+                "config": {
+                    "traceMethod": "eventlog",
+                    "traceLevels": {
+                        "default": "always"
+                    }
+                }
+            } 
+            ]
+        }
+```
+
 # More Information
 More information on PsfMonitor is available from the [PsfMonitor Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/PsfShimMonitor#readme) page.
 
