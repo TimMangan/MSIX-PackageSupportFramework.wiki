@@ -211,4 +211,5 @@ A summary of the processes section of the above example is:
 > * The `packageRelative` entry includes an exclusion entry for typical file types that we want to exempt from copy-on-access.  These are generally binary components that should not be modified ever.
 > * The `knownFolders` entry includes exclusion entries for folder locations we typically do not want to redirect, such as the Desktop folder.
 
+## More Information
 More information on the FileRedirectionFixup may be found in the [FileRedirectionFixup Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/fixups/FileRedirectionFixup#readme) page.
