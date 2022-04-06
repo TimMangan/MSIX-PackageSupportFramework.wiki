@@ -10,9 +10,9 @@ While this fixup was originally the only available solution to dlls not being fo
 
 It is possible to specify the configuration of this fixup to address a single dll that is causing a problem, however it is reasonable for tooling that creates packages with the PSF to automatically find and add all dlls in the package into this configuration.
 
-The configuration for this fixup includes a setting, '_forcePackageDllUse_', that is used to determine if these paths should be checked from this configuration path before passing through the original call or after.  The normal use is to set this directive to true.
+The configuration for this fixup includes a boolean field, `forcePackageDllUse`, that is used to determine if these paths should be checked from this configuration path before passing through the original call or after.  The normal use is to set this directive to true.
 
-The configuration for the fixup also has a list of the dlls called '_relativeDllPaths_'.  Each member of that list has a '_name_', '_filepath_', and optional '_architecture_'.
+The configuration for the fixup also has a list of the dlls in a field called called `relativeDllPaths`.  Each member of that list has a `name`, `filepath`, and optional `architecture` field.
 
 The configuration if further defined on the [developer description for DynamicLibraryFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/edit/develop/fixups/DynamicLibraryFixup/readme.md) page.
 
