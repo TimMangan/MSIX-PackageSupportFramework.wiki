@@ -14,10 +14,8 @@ Note that the `name` field of the configuration is a regex string, allowing you 
 
 As few applications alter environment variables at runtime, the most common cases are to either define the exact name for environment variable in this json directly (with `useregistry` set to false) or if the registry based registration is in the container registry file (registry.dat) to set `useregistry` to true.
 
-Additional documentation on this fixup is available in the [Developer documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/fixups/EnvVarFixup#readme) page.
 
 Below is an example of the configuration for this element:
-
 
 ```json
 "config": {
@@ -41,3 +39,6 @@ Below is an example of the configuration for this element:
     ]
 }
 ```
+
+## More Information
+Additional documentation on this fixup is available in the [Developer documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/fixups/EnvVarFixup#readme) page.
