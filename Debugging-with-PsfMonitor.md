@@ -68,6 +68,7 @@ Below is a sample `config.json` file that contains the typical configuration for
             } 
             ]
         }
+}
 ```
 
 # More Information
