@@ -28,8 +28,6 @@ The configuration for this fixup consists of an field called `remediation`, whic
 > * `patterns`, which is an array of RegEx strings to speficy the path (not including hive) to be affected.
 > * `access`, which is a name that specifies a combination of requested access type and substituted access type. This is only used for the `ModifyKeyAccess` type.
 
-More information on the RegLegacyFixup may be found on the [Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/fixups/RegLegacyFixups#readme) page.
-
 The most common use of this fixup is to define three rules that cover most situations facing applications.  This is shown in the example below:
 
 ```json
@@ -66,3 +64,6 @@ The most common use of this fixup is to define three rules that cover most situa
       ]
     }
 ```
+
+#More Information
+More information on the RegLegacyFixup may be found on the [Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/fixups/RegLegacyFixups#readme) page.
