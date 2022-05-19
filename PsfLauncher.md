@@ -149,5 +149,50 @@ The two special variables are:
 > * %MsixPackageRoot% - which resolves to the location of the package root (typically "C:\Program Files\WindowsApps\PackageFamilyName").
 > * %MsixWritablePackageRoot% - which resolves to the location that the FileRedirectionFramework will redirect for copy-on-access and copy-on-write (typically "%LocalAppData%\packages\PackageFamilyName\LocalCache\Microsoft\WritablePackageRoot").
 
+## Controlling process injections
+It is the PsfRuntime component that intercepts the CreateProcess functions to control the start of new processes and (in most cases) inject the PsfRuntime into child processes that need it.  But there are cases where this shouldn't be done:
+
+* PsfRuntime is automatically loaded anytime a PsfLauncher is run, so we don't never need to perform an injection into one of those processes.
+* Child processes that are scheduled to run outside of the container can't work with the PSF to we don't want the launcher injected into those.
+* Certain console exe processes seem to be incompatible with the PSF as well. We don't (yet) know why.  
+
+After PsfRuntime is injected and the new child process starts, this injected runtime uses the Processes section of the `config.json` file to determine if any fixups are required, and if so it loads them up.
+
+Although the original intent of the PSF was to be very prescriptive and specifically list everything that is proved to be required but nothing more, this approach proved to difficult and the more common approach is to define the json with a process configuration for the package using the RegEx wildcard string for the executable field which contains what we generally want to happen, and also add specific process names where we list different options needed.  As the processes are matched serially, this means that the wildcard process match must be the last one in the list.
+
+Below is an example of the a typical configuration whereby any child process except for the ones listed have the FRF.  The three named processes are being excluded for the reasons stated in the bullets above.  The CreateProcess intercept will not inject a PsfRuntime into the new child process if no fixups are listed for the process.
+
+```json
+ {
+     "applications" [
+         ...
+     ],
+ 
+    "processes": [
+        {
+          "executable": "^PsfLauncher.*"
+        },
+        {
+          "executable": "^[Pp]ower[Ss]hell.*"
+        },
+        {
+          "executable": "^notme.exe$"
+        },
+        {
+            "executable": ".*",
+            "fixups": [
+                {
+                    "dll": "FileRedirectionFixup.dll",
+                    config {
+                        ...
+                    }
+                }
+            ]
+        }
+    ]
+}
+```
+
+
 ## More Information
 More Information on PsfLauncher may be found in the [PsfLauncher Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/PsfLauncher#readme) page.
