@@ -14,11 +14,16 @@ The FRF currently targets the following Windows API Calls:
 | API | API | API | API | API |
 |-------|-----------|-------|--------|--------|
 | CopyFile | CopyFileEx | CopyFile2 | CreateDirectory | CreateDirectoryEx |
-| CreateHardLink | CreateSymbolicLink | DeleteFile | FindClose | FindFirstFile |
-| FindFirstFileEx | FindNextFile | GetFileAttributes | GetFileAttributesEx |  |
-| GetPrivateProfileInt | GetPrivateProfileSection | GetPrivateProfileSectionNames | GetPrivateProfileString | GetPrivateProfileStruct |
-| MoveFile | MoveFileEx | RemoveDirectory | ReplaceFile | SearchPath |
-| SetFileAttributes | GetCurrentDirectory | SetCurrentDirectory | WritePrivateProfileString | WritePrivateProfileStruct |
+| CreateFile | CreateFile2 | CreateHardLink | CreateSymbolicLink | DeleteFile |
+| GetFileAttributes | GetFileAttributesEx | FindNextFile | FindFirstFileEx | FindNextFile | 
+| FindClose | GetPrivateProfileInt | GetPrivateProfileSection | GetPrivateProfileSectionNames | GetPrivateProfileString |
+| GetPrivateProfileStruct | MoveFile | MoveFileEx | ReadDirectoryChangesW | RemoveDirectory |
+| ReplaceFile | SearchPath | SetFileAttributes | GetCurrentDirectory | SetCurrentDirectory | 
+|\WritePrivateProfileString | WritePrivateProfileStruct | | | |
+
+**Note 1:** ReadDirectoryChangesW is an intercept that logs only at this time.  Applications call this function with a handle to a directory to monitor changes made under that directory.  In most cases, the app would have received a handle to the redirected directory, which is the folder where any changes would be made.  There is concern that it is possible for the app to receive a handle from the package, so this logging, which occurs in a minimal form in the release build, will alert you that this function is being used.  Testing using the debug build will display the file path associated with this handle.  If a handle to a wrong path is discovered, additional work to the fixup may be warranted (Please log an issue to this GitHub repository if you find one).
+
+**Note 2:** Applications may use posix interfaces to the file system.  Each of the functions we have analyzed so far seem to call APIs supported by the FRF. Thus at this time these functions are not being intercepted,  If you find an app needing additional support due to posix interfaces, please add an issue to this GitHub repository.  The Posix functions under consideration are in ucrtbase.dll, with interfaces such as OpenFile.
 
 When Microsoft originally wrote the FRF, they assumed that an application might have just a single file or two that needs the fixup.  Therefore, they created an overly complicated configuration that allows you to target just that one or two things.  Our experience with running older applications in MSIX is that they tend to have a lot of different file issues and attempting to identify and target precision configurations is overly tedious as it is a serial process to find each and every process.
 
