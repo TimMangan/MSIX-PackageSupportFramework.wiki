@@ -19,7 +19,7 @@ The FRF currently targets the following Windows API Calls:
 | FindClose | GetPrivateProfileInt | GetPrivateProfileSection | GetPrivateProfileSectionNames | GetPrivateProfileString |
 | GetPrivateProfileStruct | MoveFile | MoveFileEx | ReadDirectoryChangesW | RemoveDirectory |
 | ReplaceFile | SearchPath | SetFileAttributes | GetCurrentDirectory | SetCurrentDirectory | 
-|\WritePrivateProfileString | WritePrivateProfileStruct | | | |
+| WritePrivateProfileString | WritePrivateProfileStruct | | | |
 
 **Note 1:** ReadDirectoryChangesW is an intercept that logs only at this time.  Applications call this function with a handle to a directory to monitor changes made under that directory.  In most cases, the app would have received a handle to the redirected directory, which is the folder where any changes would be made.  There is concern that it is possible for the app to receive a handle from the package, so this logging, which occurs in a minimal form in the release build, will alert you that this function is being used.  Testing using the debug build will display the file path associated with this handle.  If a handle to a wrong path is discovered, additional work to the fixup may be warranted (Please log an issue to this GitHub repository if you find one).
 
