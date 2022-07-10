@@ -14,7 +14,7 @@ The configuration for this fixup includes a boolean field, `forcePackageDllUse`,
 
 The configuration for the fixup also has a list of the dlls in a field called called `relativeDllPaths`.  Each member of that list has a `name`, `filepath`, and optional `architecture` field.
 
-The matching of the "name" field is done as case insensitive, to match that of the LoadLibrary function. Know that in most cases, applications attempt the load without any folder information, so entries in the name field should normally not contain path information.  Should the application include any path information, this will be ignored for the purpose of checking for a match.
+The matching of the `name` field is done as case insensitive, to match that of the LoadLibrary function. Know that in most cases, applications attempt the load without any folder information, so entries in the name field should normally not contain path information.  Should the application include any path information, this will be ignored for the purpose of checking for a match.
 
 Below is an example of a configuration which might be appropriate for a package that contains both 32 and 64 bit processes including a dll that is provided in 32 and 64 bit instances in different folders.
 
