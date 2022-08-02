@@ -30,8 +30,8 @@ More information on PsfLauncher in the wiki [PsfLauncher](https://github.com/Tim
 ## PsfTraceFixup
 PsfTraceFixup provides for logging of the well-known API calls that the application makes.  The specific calls that are intercepted for this logging line up with the calls intercepted by other fixup types.  This fixup is used without other fixups to help detect what fixups are required.  When used in EventLog mode, the fixup output may be viewed in a convenient monitor also started by PsfLauncher (PsfMonitor).
 
-More information on PsfTraceFixup in the wiki [PsfTraceFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/PsfTraceFixup) page.
-More information on PsfMonitor in the wiki [PsfMonitor](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/PsfMonitor ) page.
+More information on PsfTraceFixup in the wiki [PsfTraceFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:--PsfTraceFixup) page.
+More information on PsfMonitor in the wiki [PsfMonitor](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Debugging-with-PsfMonitor ) page.
 
 ## FileRedirectionFixup
 This fixup supports the redirection of file requests by the application to ensure correct functionality.  This fixup is used for one of the following situations:
@@ -40,7 +40,7 @@ This fixup supports the redirection of file requests by the application to ensur
 
 The fixup had considerable configuration to adjust what may be intercepted or not.
 
-More information on FileRedirectionFixup in the wiki [FileRedirectionFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/FileRedirectionFixup) page.
+More information on FileRedirectionFixup in the wiki [FileRedirectionFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:-FileRedirectionFixup) page.
 
 ## RegLegacyFixup
 This fixup supports older applications that request registry permissions or actions that are not compatible with the MSIX container.  Currently the fixup only addresses issues with HKCU requests.  
@@ -49,27 +49,27 @@ The fixup is configured using rules.  There are currently two types of rules sup
 > * ModifyKeyAccess - adjusts the permissions being requested when the application open a registry key.  Some older applications request full access to the key, which would grant them permissions that the MSIX runtime won't allow but would have been OK in a native application running outside of the MSIX container.  In so many cases, we see that the app did not need those extra permissions, so this rule adjusts the permissions requested to the MSIX registry to the subset supported.
 > * FakeDelete - Deletion of a key/item that is part of the package is not allowed by the MSIX runtime.  This rule simply returns a success result to the application without asking for the delete.  Some apps use the registry as a scratchpad area and make these calls as part of cleanup when shutting down. Adding this rule may prevent an application crash at shutdown.
 
-More information on RegLegacyFixup in the wiki [RegLegacyFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/RegLegacyFixup) page.
+More information on RegLegacyFixup in the wiki [RegLegacyFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:-RegLegacyFixup) page.
 
 ## DynamicLibraryFixup
 This fixup ensures that the application will find a dll if it is located anywhere in the package.  There are several causes of dlls not being found when migrating to MSIX, and this ensures they are fixed.
 
-More information on DynamicLibraryFixupin the wiki [DynamicLibraryFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/DynamicLibraryFixup) page.
+More information on DynamicLibraryFixupin the wiki [DynamicLibraryFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:-DynamicLibraryFixup) page.
 
 ## EnvVarFixup
 This fixup makes Environment Variables that are part of the package available under MSIX.  The application may also update one of these variables at runtime (or this may be prevented by configuration of the fixup)
 
-More information on EnvVarFixup in the wiki [EnvVarFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/EnvVarFixup) page.
+More information on EnvVarFixup in the wiki [EnvVarFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:-EnvVarFixup) page.
 
 ## ElectronFixup
 This is a fixup defined for applications built on the Electron framework.
 
-More information on ElectronFixupin the wiki [ElectronFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/ElectronFixup) page.
+More information on ElectronFixupin the wiki [ElectronFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:-ElectronFixup) page.
 
 ## WaitForDebuggerFixup
 Typically, this fixup is only used by a developer wanting to attach a source code debugger to the target application.
 
-More information on WaitForDebuggerFixup in the wiki [WaitForDebuggerFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/WaitForDebuggerFixup) page.
+More information on WaitForDebuggerFixup in the wiki [WaitForDebuggerFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:-WaitForDebuggerFixup) page.
 
 
 # More Links in this Wiki:
