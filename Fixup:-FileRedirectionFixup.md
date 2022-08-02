@@ -68,6 +68,18 @@ So in most cases we instead just configure the FRF to cover all of the general c
               "packageDriveRelative": [],
               "knownFolders": [
                 {
+                  "id": "FDD39AD0-238F-46AF-ADB4-6C85480369C7",
+                  "relativePaths": [
+                    {
+                      "base": "",
+                      "patterns": [
+                        ".*"
+                      ],
+                      "isExclusion": "true"
+                    }
+                  ]
+                },
+                {
                   "id": "LocalAppData",
                   "relativePaths": [
                     {
@@ -188,16 +200,16 @@ So in most cases we instead just configure the FRF to cover all of the general c
 A summary of the processes section of the above example is:
 > * A process entry for any PsfLauncher process such that it effectly exempts those processes for fixup dlls.
 > * A process entry for any other process running in the container that has the FRF configured for injection.
-> * The FRF confiration has a field called `redirectedPaths` that has three sub-fields that contain arrays of specific configuration.  These subfields take effect in calls depending on how the application specified a requested file path:
+> * The FRF confiration has a field called `redirectedPaths` that has three sub-fields that contain arrays of specific configuration.  These subfields take effect in calls depending on how the application specified a requested file path and will be processed in this order (no matter which order they appear in the file):
     > * `packageRelative` is for calls using relative pathing from the package root folder or a working directory folder.
     > * `packageDriveRelative` is for calls using non-package paths from the drive letter (C:\) that the package volume is on.  This type is rarely used and is currently covered as an unrequested default case after `knownFolders` matching has been exhausted.
-    > * `knownFolders` is for calls made using paths of known locations (often documented in developer docs as KnownFolderIDs).  These known folders are identified often with the names used in VFS folders, however additional GUIDs are also referenced instead of by name.
-> * The `packageRelative` entry includes an exclusion entry for typical file types that we want to exempt from copy-on-access.  These are generally binary components that should not be modified ever.
-> * The `knownFolders` entry includes exclusion entries for folder locations we typically do not want to redirect, such as the Desktop folder.
+    > * `knownFolders` is for calls made using paths of known locations (often documented in developer docs as KnownFolderIDs).  These known folders are identified often with the names used in VFS folders, however additional GUIDs are also referenced instead of by name.  
+> * The `packageRelative` entry includes an exclusion entry for typical file types that we want to exempt from copy-on-access.  These are generally binary components that should not be modified ever.  Sometimes we can enter exclusions for folders too.
+> * The `knownFolders` entry includes exclusion entries for folder locations we typically do not want to redirect, such as the Desktop folder or (as in the example above) the user's Documents folder.  This entry might be needed if, for example, the package includes a document file that should be seen by the app but any additional files written should go to the real documents folder and not redirected to the WritablePackageRoot.
 
 ## Known Folders and VFS Paths
-The MSIX, and/or the FRF use the following known list of VFS Path Names and KnownFolderIDs:
-| Known VFS names in MSIX | FolderId\extra | Typical path on x64 System |
+The MSIX, and/or the FRF use the following known list of VFS Path Names and KnownFolderIDs. VFS Path Names are used for packageRelative entries and FolderId/extraGuids are used for knownFolder entries:
+| Known VFS names in MSIX | FolderId\extraGuids | Typical path on x64 System |
 |----------|-----|--------------|
 | AppVSystem32Catroot2 | FOLDERID_System\catroot2 | C:\Windows\System32\catroot2 |
 | AppVSystem32Catroot | FOLDERID_System\catroot | C:\Windows\SysWOW64\catroot |
@@ -226,12 +238,8 @@ The MSIX, and/or the FRF use the following known list of VFS Path Names and Know
 | | 1777F761-68AD-4D8A-87BD-30B759FA33DD | C:\Users\UserName\Favorites |
 | | 4BD8D571-6D19-48D3-BE97-422220080E43 | C:\Users\UserName\Music |
 | | 31C0DD25-9439-4F12-BF41-7FF4EDA38722 | C:\Users\UserName\3D Objects |
-| | 2C36C0AA-5812-4B87-BFD0-4CD0DFB19B39 | ?? "OriginalImages"|
-| | 69D2CF90-FC33-4FB7-9A0C-EBB0F0FCB43C | ?? "PhotoAlumns" |
 | | 33E28130-4E1E-4676-835A-98395C3BC3BB | C:\Users\UserName\Pictures |
-| | DE92C1C7-837F-4F69-A3BB-86E631204A23 | C:\Users\UserName\PlayLists |
 | | AE50C081-EBD2-438A-8655-8A092E34987A | C:\Users\UserName\Recent |
-| | BD85E001-112E-431E-983B-7B15AC09FFF1 | C:\Users\UserName\RecordedTV |
 | | A63293E8-664E-48DB-A079-DF759E0509F7 | C:\Users\UserName\Templates|
 | | 18989B1D-99B5-455B-841C-AB7C74E4DDFC | C:\Users\UserName\Videos |
 | | [Other GUIDs](https://docs.microsoft.com/en-us/dotnet/desktop/winforms/controls/known-folder-guids-for-file-dialog-custom-places?view=netframeworkdesktop-4.8) | Other... |
