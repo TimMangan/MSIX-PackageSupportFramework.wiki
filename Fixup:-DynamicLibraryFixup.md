@@ -1,4 +1,4 @@
-The DynamicLibraryFixup allows for specifying dlls that should be loaded from specified locations, typically within the package.
+The DynamicLibraryFixup allows for specifying dlls that should be loaded from specified locations, typically within the package.  While this fixup was originally our only choice to fixup "dll not found" issues, for many packages we now can use the LoaderSearchOrder feature added to the AppXManifest.  For those apps, either solution will suffice, but when the application package includes a mixture of 32 and 64-bit dlls, the DynamicLibraryFixup becomes the best solution.
 
 Applications typically use the Windows API '_LoadLibrary_' to load dlls into their process by using the name of the dll without information specifying the path to the dll.  This API will use a variety of techniques to locate a dll with this name, including the working directory of the process, App Paths registration of per-application folders, and the folders contained in the Path variable.  There is also a dynamic folder registration method available to .Net based applications.
 
