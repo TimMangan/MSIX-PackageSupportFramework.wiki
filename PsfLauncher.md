@@ -74,6 +74,16 @@ Similarly, the Start Menu items in Windows 10 do not support specification of a 
 ## Support for Process launch and Shell launch
 Although Windows 10 Start Menu items may not be files, by using PsfLauncher we can use the shell launch method to get an appropriate client side application to open the file.  This is shown in the previous json for PSFLAUNCHERTWO.  When the launcher sees that the executable file is not an exe file, it will look up the default program for that file type on the end-user system.  It will then use a technique to perform a shell launch and force the resulting program to run inside this container, if possible. Some of the shell launch apps might be AppX based, so starting those inside this container won't be possible for those and the app will be externally started for the file instead.  This might not always work, but it is the best we can do.
 
+When the target executable file in the config.json configuration for the application is not an exe, you must add one of two special powershell script files that act as a secondary helper launcher for the associated command that will be shell launched using the most appropriate FTA for that file type.
+
+| File Types | Required supporting script |
+| --- | ----- |
+| exe | None |
+| cmd or bat | StartMenuCmdWrapper.ps1 |
+| all other non exe files | StartMenuShellLaunchWrapper.ps1 |
+
+These scripts should be placed wherever the PsfLauncher is placed, typically in the root folder of the package.  They will ensure that the resulting process will run inside the container and will be eligible for PSF intervention (dependent on the process section of the file).  Keep in mind that if the other applications in your package are 32 bit and the package is run on an x64 system, the fta related process might be 64 bit (will always be 64 bit for the cmd/bat file types), thus the 64-bit version of PsfRuntime and any fixup dlls would be needed as well.
+
 ## About PsfLauncher and Processes needing elevation
 When the target application contains an internal or external manifest file requesting elevation (such as RequireAdministrator or HighestAvailable), the PSFLauncher must be elevated first.  The PsfLauncher does not include an internal manifest, but you may add an external manifest file in the package to request that elevation. See the "**About PsfLauncher and Processes needing elevation**" section of [PsfLauncher Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/PsfLauncher#readme) for more information.
 
