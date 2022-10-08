@@ -204,5 +204,63 @@ Below is an example of the a typical configuration whereby any child process exc
 ```
 
 
+## Debugging PsfLauncher
+Unlike the fixup dlls, using the release build of PsfLauncher, as well as PsfRuntime, will always result in debugging output tbug builhat may be used to help you understand what is wrong with launching issues.  You may view this detail in any tool that captures the debug port, but for the IT Pro the easiest to use is probably the Microsoft SysInternals tool DbgView.
+
+By selecting the Debug build of PsfLauncher and/or PsfRuntime you can enable the additional details available.  These additional details tend to be more helpful for someone debugging the PsfLauncher itself rather than debugging their package.
+
+For the IT Pro that has coding skills, You can also enable the waitfordebugger option in the PsfLauncher config.json application entry.  This option (which does **not** require including the WairForDebugger dll file in the package) will place a break point at the start of PsfLaunher such that PsfLauncher/PsfRuntime code debugging may be performed. (The WaitForDebugger.dll file is only required to be added to the package if the dll is listed as a fixup in the process section of the config.json.  
+
+The following is an example of a simple application launch that used the debug builds:
+
+| Line# | Timestamp | [ProcessId] | Details |
+| --- | --- | --- | ----- |
+| 0001 | 0.00000000 | [18908] | PsfRuntime: In DllMain Pid=18908 Tid=12188 |
+| 0002 | 0.00206120 | [18908] |  g_PackageFullName=NotePadPlusPlus_8.1.2.0_x64__xwfzvwzp69w2e |
+| 0003 | 0.00208790 | [18908] |  g_PackageFamilyName=NotePadPlusPlus_xwfzvwzp69w2e |
+| 0004 | 0.00212760 | [18908] |  g_ApplicationUserModelId=NotePadPlusPlus_xwfzvwzp69w2e!PSFLAUNCHEROne |
+| 0005 | 0.00214830 | [18908] |  g_ApplicationId=PSFLAUNCHEROne |
+| 0006 | 0.00219470 | [18908] |  g_PackageRootPath=C:\Program Files\WindowsApps\NotePadPlusPlus_8.1.2.0_x64__xwfzvwzp69w2e |
+| 0007 | 0.00245140 | [18908] |  g_FinalPackageRootPath=\\?\C:\Program Files\WindowsApps\NotePadPlusPlus_8.1.2.0_x64__xwfzvwzp69w2e |
+| 0008 | 0.00266270 | [18908] |  g_CurrentExecutable=C:\Program Files\WindowsApps\NotePadPlusPlus_8.1.2.0_x64__xwfzvwzp69w2e\VFS\ProgramFilesX64\Notepad++\PsfLauncher1.exe |
+| 0009 | 0.00285510 | [18908] | Config.json not found in root of package C:\Program Files\WindowsApps\NotePadPlusPlus_8.1.2.0_x64__xwfzvwzp69w2e, look elsewhere. |
+| 0010 | 0.00293260 | [18908] | Config.json found in executable folder of package C:\Program Files\WindowsApps\NotePadPlusPlus_8.1.2.0_x64__xwfzvwzp69w2e |
+| 0011 | 0.00345260 | [18908] |  Processes config match=^PsfLauncher.* |
+| 0012 | 0.00424960 | [18908] | PSFLauncher started. |
+| 0013 | 0.00461780 | [18908] |  Json Application match against id=PSFLAUNCHEROne |
+| 0014 | 0.00777510 | [18908] | Arguments Original= |
+| 0015 | 0.00780940 | [18908] | Arguments Devariablized= |
+| 0016 | 0.00783460 | [18908] | Arguments after ArgumentVirtualization= |
+| 0017 | 0.00785460 | [18908] | Process Launch: =C:\Program Files\WindowsApps\NotePadPlusPlus_8.1.2.0_x64__xwfzvwzp69w2e\VFS\ProgramFilesX64\Notepad++\notepad++.exe |
+| 0018 | 0.00787580 | [18908] |  Arguments: = |
+| 0019 | 0.00789770 | [18908] | Working Directory: =C:\Program Files\WindowsApps\NotePadPlusPlus_8.1.2.0_x64__xwfzvwzp69w2e\VFS\ProgramFilesX64\Notepad++ |
+| 0020 | 0.00794210 | [18908] | [10001] CreateProcessFixup: commandline="notepad++.exe"  |	
+| 0021 | 0.01650760 | [18908] | [10001] CreateProcessFixup: Attempt injection into 24836 using C:\Program Files\WindowsApps\NotePadPlusPlus_8.1.2.0_x64__xwfzvwzp69w2e\VFS\ProgramFilesX64\Notepad++\PsfRuntime64.dll |	
+| 0022 | 0.01675500 | [18908] | [10001] CreateProcessFixup: Injected PsfRuntime64.dll into PID=24836 |
+| 0023 | 0.02718130 | [24836] | PsfRuntime: In DllMain Pid=24836 Tid=5660 |
+
+Information about the fields in the debug output:
+
+* `Line Num` is the line number of the debug output capture.
+* `Timestamp` is the offset time relative to when DebugView capture was enabled.
+* `[ProcessId]` is the process Id of the process that emitted the debugging output.  In the example above, the `[18909]` value represents the PsfLauncher1.exe process and `[24836]` represents the child Notepad++.exe process.
+* `Details` contains additional details about the debug event.  Often this will start with further identifying details.  For example:
+> * A Square bracket number at the start of the details in an API Intercept event identifier.  PsfRuntime incident identifiers start at 10001 on the first instance of PsfRuntime intercepting a secondary process launch request (this identifier would increment if the same process later tried to start another process.  Each module has its own starting point that is a multiple of 10000.  PsfLauncher and the rest of PsfRuntime do not emit these event identifiers.
+> * A second square bracket number appears during FindNextFile operations.  When this appears, the second number is the new incident number, and the first number is the incident number of the FindFirstFile or FindFirstFileEx that is related.
+> * The module name might be indicated.
+> * The remaining part of the details are specific to the debug situation.
+
+Some additional details about the sample debug output shown above:
+
+* Lines 1-8 are emitted by PsfRuntime initialization, which occurs at the beginning of PsfLauncher starting. The g_ entries are variables obtained from the container which are used throughout the PSF.
+* Lines 9-10 are emitted by PsfRuntime initialization as it tries to find the config.json file.  It will search the entire package for the file if necessary.
+* Line 11 is the PsfRuntime initialization reading the config.json processes section to determine if it should be loading any additional Psf dlls. We typically include an entry in the processes section for all PsfLaunchers to prevent additional dll loading. If fixup dlls were requested, we would now see them being loaded.
+* Line 12 is the start of PsfLauncher code after dll initialization.
+* Lines 13-19 are the PsfLauncher reading the config.json applications section to determine the configuration details for the child process to be launched.  Potentially, although not in this example, there may also be a monitor program to start and a start script.
+* Lines 20-22 are the PsfRuntime intercept of a process launch for the target child process (note the identifying event id).  Note that it starts the child processes suspended, allowing this PsfRuntime to inject a copy of PsfRuntime and potentially fixup dlls into the new process before letting the child process resume running.
+* Line 23 is the start of the new process initializing the injected copy of PsfRuntime.
+
+
+
 ## More Information
 More Information on PsfLauncher may be found in the [PsfLauncher Developer Documentation](https://github.com/TimMangan/MSIX-PackageSupportFramework/tree/develop/PsfLauncher#readme) page.
