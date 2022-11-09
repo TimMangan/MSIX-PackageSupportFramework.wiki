@@ -1,4 +1,3 @@
-
 Tools like the Microsoft MSIX Packaging Tool will routinely capture file location information and store these paths by using VFS variables as an indication of where that location would be interpreted on any potential target system that is set up differently, which increases portability.  The MSIX package format stores file paths for the file system using these variables, and any registry values that contain file paths are also parsed and variablized.
 
 While the MSIX format supports a wide range of VFS locations that may be present in the package, not all of these locations are treated the same way by the MSIX runtime (a name we can use for the support for interpreting these variable path information), leading to many traditional applications packaged into MSIX as needing the Package Support Framework.
