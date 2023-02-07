@@ -42,6 +42,13 @@ The fixup had considerable configuration to adjust what may be intercepted or no
 
 More information on FileRedirectionFixup in the wiki [FileRedirectionFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:-FileRedirectionFixup) page.
 
+## MfrFixup
+This fixup is a replacement for the FileRedirectionFixup.  As a more modern replacement, its use provides superior application compatibility with a minimum of configuration.  When configured in the default Ilv-Aware mode in a package with InstalledLocationVirtualization package extension enabled, this combination probides the highest level of compatibility to date.
+
+Additionally, the fixup is preconfigured for all of the rules typically configured by hand in the FileRedirectionFixup, with overrides to disable redirection only when and where you need to (which will be extremely rare).
+
+More information on MfrFixup in the wiki [MfrFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:-MfrFixup) page.
+
 ## RegLegacyFixup
 This fixup supports older applications that request registry permissions or actions that are not compatible with the MSIX container.  Currently the fixup only addresses issues with HKCU requests.  
 
