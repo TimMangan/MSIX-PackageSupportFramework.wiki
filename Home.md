@@ -55,6 +55,8 @@ This fixup supports older applications that request registry permissions or acti
 The fixup is configured using rules.  There are currently two types of rules supported:
 > * ModifyKeyAccess - adjusts the permissions being requested when the application open a registry key.  Some older applications request full access to the key, which would grant them permissions that the MSIX runtime won't allow but would have been OK in a native application running outside of the MSIX container.  In so many cases, we see that the app did not need those extra permissions, so this rule adjusts the permissions requested to the MSIX registry to the subset supported.
 > * FakeDelete - Deletion of a key/item that is part of the package is not allowed by the MSIX runtime.  This rule simply returns a success result to the application without asking for the delete.  Some apps use the registry as a scratchpad area and make these calls as part of cleanup when shutting down. Adding this rule may prevent an application crash at shutdown.
+> * DeletionMarker - Allows you to add virtual deletion markers to the virtual registry of the package.  These may be used to keep the applications running inside the package from being able to see certain keys/values that may be present in the real registry.
+> * JavaBlocker - A simple rule where you can specify a java version that is inside your package and ensure that it cannot see a newer version that might be natively deployed.  Useful when you package up an app that requires an older version of Java.
 
 More information on RegLegacyFixup in the wiki [RegLegacyFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:-RegLegacyFixup) page.
 
