@@ -31,8 +31,8 @@ Like PsfLauncher, the Applications section of the json identifies applications b
     <Application Id="PSFLAUNCHERTwo" Executable="PsfLauncher2.exe" EntryPoint="Windows.FullTrustApplication">
       ...
     </Application>
-    <Application Id="**PSFFTACOMSixFour**" Executable="**PsfFtaCom64.exe**"  EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements BackgroundColor="transparent" DisplayName="7-Zip File Manager" Square150x150Logo="Assets\SevenZFM-Square150x150Logo.png" Square44x44Logo="Assets\SevenZFM-Square44x44Logo.png" Description="7-Zip File Manager" **AppListEntry="none"**>
+    <Application Id="PSFFTACOMSixFour" Executable="PsfFtaCom64.exe"  EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements BackgroundColor="transparent" DisplayName="7-Zip File Manager" Square150x150Logo="Assets\SevenZFM-Square150x150Logo.png" Square44x44Logo="Assets\SevenZFM-Square44x44Logo.png" Description="7-Zip File Manager" AppListEntry="none">
         <uap:DefaultTile Wide310x150Logo="Assets\SevenZFM-Wide310x150Logo.png" Square310x310Logo="Assets\SevenZFM-Square310x310Logo.png" Square71x71Logo="Assets\SevenZFM-Square71x71Logo.png" />
       </uap:VisualElements>
       <Extensions>
@@ -43,8 +43,8 @@ Like PsfLauncher, the Applications section of the json identifies applications b
                  </uap:SupportedFileTypes>
                  <uap:Logo>Assets\exr.png</uap:Logo>
                  <uap2:SupportedVerbs>
-                    **<uap3:Verb Id="open" Parameters=""VFS\ProgramFilesX64\Vendor\AppOne.exe" "%1"">open</uap3:Verb>**
-                    **<uap3:Verb Id="edit" Parameters=""VFS\ProgramFilesX64\Vendor\AppTwo.exe" "%1"">open</uap3:Verb>**
+                    <uap3:Verb Id="open" Parameters=""VFS\ProgramFilesX64\Vendor\AppOne.exe" "%1"">open</uap3:Verb>
+                    <uap3:Verb Id="edit" Parameters=""VFS\ProgramFilesX64\Vendor\AppTwo.exe" "%1"">open</uap3:Verb>
                  </uap2:SupportedVerbs>
               </uap3:FileTypeAssociation>
           </uap3:Extension>
@@ -55,7 +55,15 @@ Like PsfLauncher, the Applications section of the json identifies applications b
 </Package>
 ````
 
-The config.json file entry for PsfFtaCom only really uses the new hasShellVerbs entry, which is a boolean.  For the package Manifest above, the package might have a Config.json file with an applications section such as this:
+Note the following details about the above Manifest:
+* You would only ever add one PsfFtaCom application entry in the Manifest.
+* Since you don't want it to be the default application identified for launch by the AppInstaller, add it as the last Application entry.
+* You can just copy the VisualElements from another Application record, but be sure to add the **AppListEntry="none"** so as to not add anything to the start menu.
+* Typically you just move all FTA and Application-level COM extensions to this new app, whether needed or not.  Do not move Package-level COM extensions.
+* In each of the Shell Verbs, add the relative path to the desired executable, but place that path in an additional set of quotation marks, then add a space before any additional arguments to pass to that executable.  If the arguments do not include the "%1" (placeholder for the file the user right clicked on) it is automatically added.
+
+
+For the package Manifest above, the package might have a Config.json file with an applications section such as this:
 
 ```json
   "applications": [
@@ -75,7 +83,11 @@ The config.json file entry for PsfFtaCom only really uses the new hasShellVerbs 
       "id": "**PSFFTACOMSixFour**",
       "arguments": "",
       "workingDirectory": "",
-      **"hasShellVerbs": true**
+      "hasShellVerbs": true
     }
   ],
 ````
+
+Notes about the Json file:
+* The config.json file entry for PsfFtaCom only really uses the new hasShellVerbs entry, which is a boolean and should be set to true.
+* The arguments and workingDirectory field apply to the launching of PsfFtaCom, which will ignore the arguments (at this time) and doesn't care about the working directory, so just set them to an empty string as shown.
