@@ -32,6 +32,8 @@ PsfFtaCom is a second type of launcher program.  It is used to solve FTA Shell V
 
 More information on PsfFtaCom in the wiki [PsfFtaCom](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/PsfFtaCom) page.
 
+# The Fixups
+These are the available fixups included in the PSF:
 
 ## PsfTraceFixup
 PsfTraceFixup provides for logging of the well-known API calls that the application makes.  The specific calls that are intercepted for this logging line up with the calls intercepted by other fixup types.  This fixup is used without other fixups to help detect what fixups are required.  When used in EventLog mode, the fixup output may be viewed in a convenient monitor also started by PsfLauncher (PsfMonitor).
