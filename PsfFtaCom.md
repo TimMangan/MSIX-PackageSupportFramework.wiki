@@ -23,8 +23,8 @@ Like PsfLauncher, the Applications section of the json identifies applications b
    ...
    <Applications>
     <Application Id="PSFLAUNCHEROne" Executable="PsfLauncher1.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements BackgroundColor="transparent" DisplayName="7-Zip File Manager" Square150x150Logo="Assets\SevenZFM-Square150x150Logo.png" Square44x44Logo="Assets\SevenZFM-Square44x44Logo.png" Description="7-Zip File Manager">
-        <uap:DefaultTile Wide310x150Logo="Assets\SevenZFM-Wide310x150Logo.png" Square310x310Logo="Assets\SevenZFM-Square310x310Logo.png" Square71x71Logo="Assets\SevenZFM-Square71x71Logo.png" />
+      <uap:VisualElements BackgroundColor="transparent" DisplayName="AppOne" Square150x150Logo="Assets\AppOne-Square150x150Logo.png" Square44x44Logo="Assets\AppOne-Square44x44Logo.png" Description="App One">
+        <uap:DefaultTile Wide310x150Logo="Assets\AppOne-Wide310x150Logo.png" Square310x310Logo="Assets\AppOne-Square310x310Logo.png" Square71x71Logo="Assets\AppOne-Square71x71Logo.png" />
       </uap:VisualElements>
       ...
     </Application>
@@ -32,16 +32,16 @@ Like PsfLauncher, the Applications section of the json identifies applications b
       ...
     </Application>
     <Application Id="PSFFTACOMSixFour" Executable="PsfFtaCom64.exe"  EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements BackgroundColor="transparent" DisplayName="7-Zip File Manager" Square150x150Logo="Assets\SevenZFM-Square150x150Logo.png" Square44x44Logo="Assets\SevenZFM-Square44x44Logo.png" Description="7-Zip File Manager" AppListEntry="none">
-        <uap:DefaultTile Wide310x150Logo="Assets\SevenZFM-Wide310x150Logo.png" Square310x310Logo="Assets\SevenZFM-Square310x310Logo.png" Square71x71Logo="Assets\SevenZFM-Square71x71Logo.png" />
+      <uap:VisualElements BackgroundColor="transparent" DisplayName="PsfFtaCom" Square150x150Logo="Assets\AppOne-Square150x150Logo.png" Square44x44Logo="Assets\AppOne-Square44x44Logo.png" Description="PsfFtaCom launcher" AppListEntry="none">
+        <uap:DefaultTile Wide310x150Logo="Assets\AppOne-Wide310x150Logo.png" Square310x310Logo="Assets\AppOne-Square310x310Logo.png" Square71x71Logo="Assets\AppOne-Square71x71Logo.png" />
       </uap:VisualElements>
       <Extensions>
           <uap3:Extension Category="windows.fileTypeAssociation">
               <uap3:FileTypeAssociation Name="xyz">
                  <uap:SupportedFileTypes>
-                     <uap:FileType>.exr</uap:FileType>
+                     <uap:FileType>.xyz</uap:FileType>
                  </uap:SupportedFileTypes>
-                 <uap:Logo>Assets\exr.png</uap:Logo>
+                 <uap:Logo>Assets\xyz.png</uap:Logo>
                  <uap2:SupportedVerbs>
                     <uap3:Verb Id="open" Parameters=""VFS\ProgramFilesX64\Vendor\AppOne.exe" "%1"">open</uap3:Verb>
                     <uap3:Verb Id="edit" Parameters=""VFS\ProgramFilesX64\Vendor\AppTwo.exe" "%1"">edit</uap3:Verb>
