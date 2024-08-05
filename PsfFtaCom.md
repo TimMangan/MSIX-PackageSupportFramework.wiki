@@ -18,7 +18,8 @@ The specific command that will be executed for a shell verb is the executable as
  
 Like PsfLauncher, the Applications section of the json identifies applications by matching to the Application Id field of an application in the AppXManifest file and not necessarily the actual name of the exe process. While other third party tooling may use different naming schemes for the creation of the Id field in the AppXManifest file, the Microsoft MSIX Packaging Tool uses a munging of the process name that you can see in this partial AppXManifest file:
 
-`<Package ...>
+```xml
+<Package ...>
    ...
    <Applications>
     <Application Id="PSFLAUNCHEROne" Executable="PsfLauncher1.exe" EntryPoint="Windows.FullTrustApplication">
@@ -51,11 +52,13 @@ Like PsfLauncher, the Applications section of the json identifies applications b
       </Extensions>
     </Application
   </Applications>
-</Package>`
+</Package>
+````
 
 The config.json file entry for PsfFtaCom only really uses the new hasShellVerbs entry, which is a boolean.  For the package Manifest above, the package might have a Config.json file with an applications section such as this:
 
-`"applications": [
+```json
+  "applications": [
     {
       "id": "PSFLAUNCHEROne",
       "executable": "VFS\\ProgramFilesX64\\Vendor\\AppOne.exe",
@@ -74,4 +77,5 @@ The config.json file entry for PsfFtaCom only really uses the new hasShellVerbs 
       "workingDirectory": "",
       **"hasShellVerbs": true**
     }
-  ],`
+  ],
+````
