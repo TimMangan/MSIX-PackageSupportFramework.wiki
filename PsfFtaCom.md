@@ -44,7 +44,7 @@ Like PsfLauncher, the Applications section of the json identifies applications b
                  <uap:Logo>Assets\exr.png</uap:Logo>
                  <uap2:SupportedVerbs>
                     <uap3:Verb Id="open" Parameters=""VFS\ProgramFilesX64\Vendor\AppOne.exe" "%1"">open</uap3:Verb>
-                    <uap3:Verb Id="edit" Parameters=""VFS\ProgramFilesX64\Vendor\AppTwo.exe" "%1"">open</uap3:Verb>
+                    <uap3:Verb Id="edit" Parameters=""VFS\ProgramFilesX64\Vendor\AppTwo.exe" "%1"">edit</uap3:Verb>
                  </uap2:SupportedVerbs>
               </uap3:FileTypeAssociation>
           </uap3:Extension>
