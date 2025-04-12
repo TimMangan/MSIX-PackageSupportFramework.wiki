@@ -38,6 +38,8 @@ These are the available fixups included in the PSF:
 ## PsfTraceFixup
 PsfTraceFixup provides for logging of the well-known API calls that the application makes.  The specific calls that are intercepted for this logging line up with the calls intercepted by other fixup types.  This fixup is used without other fixups to help detect what fixups are required.  When used in EventLog mode, the fixup output may be viewed in a convenient monitor also started by PsfLauncher (PsfMonitor).
 
+[NOTE: PsfTraceFixup/PsfMonitor was very useful in the early days of the PSF.  Today, we rely on Process Monitor and output automatically written by PSF components to the debug console port when using the debug build of the PSF.  While these components are not in a deprecated status, they are also not receiving regular maintenance.]
+
 More information on PsfTraceFixup in the wiki [PsfTraceFixup](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Fixup:--PsfTraceFixup) page.
 More information on PsfMonitor in the wiki [PsfMonitor](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/Debugging-with-PsfMonitor ) page.
 
