@@ -91,3 +91,23 @@ For the package Manifest above, the package might have a Config.json file with a
 Notes about the Json file:
 * The config.json file entry for PsfFtaCom only really uses the new hasShellVerbs entry, which is a boolean and should be set to true.
 * The arguments and workingDirectory field apply to the launching of PsfFtaCom, which will ignore the arguments (at this time) and doesn't care about the working directory, so just set them to an empty string as shown.
+
+
+
+## TerminateChildren
+In remote desktop/application scenarios, it is often preferential to ensure that when the GUI application that a user closes, any child processes also close.  Failing to due so leads to disconnected but not logged out sessions.  App-V had a feature called TerminateChildren that would look for and close any child processes of the launched application.
+
+PsfFtCom now includes a json configuration setting to do this upon request.  When enabled, the shell launch verb launches will detect the target application shutdown and look for any child processes.  If any are found, the user will be warned with a dialog box. When the user clicks the OK button, these processes are killed.  If the user needed to save any work, they can do that before clicking OK.
+
+Below is an example:
+
+```json
+"applications": [
+    {
+      "id": "PSFLAUNCHEROne",
+      "executable": "Sample.exe",
+      "workingDirectory": "",
+      "terminateChildren": true
+    }
+  ],
+```
