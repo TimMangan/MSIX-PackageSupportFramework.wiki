@@ -155,9 +155,10 @@ Here is an example of an application configuration that uses scripts.
 ## Special Variables available in the PsfLauncher configuration
 It is sometimes necessary to specify file paths in the various fields of the application record that configures PsfLauncher.  This can include the arguments field for the target application, argument field for the monitor, or argument field of scripts.
 
-The two special variables are:
+The three special variables are:
 > * %MsixPackageRoot% - which resolves to the location of the package root (typically "C:\Program Files\WindowsApps\PackageFamilyName").
 > * %MsixWritablePackageRoot% - which resolves to the location that the FileRedirectionFramework will redirect for copy-on-access and copy-on-write (typically "%LocalAppData%\packages\PackageFamilyName\LocalCache\Microsoft\WritablePackageRoot").
+> * %MsixPackageFamilyName% - which resolves like PackageName__CertHash.
 
 ## Controlling process injections
 It is the PsfRuntime component that intercepts the CreateProcess functions to control the start of new processes and (in most cases) inject the PsfRuntime into child processes that need it.  But there are cases where this shouldn't be done:
