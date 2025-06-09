@@ -204,6 +204,24 @@ Below is an example of the a typical configuration whereby any child process exc
 ```
 
 
+## TerminateChildren
+In remote desktop/application scenarios, it is often preferential to ensure that when the GUI application that a user closes, any child processes also close.  Failing to due so leads to disconnected but not logged out sessions.  App-V had a feature called TerminateChildren that would look for and close any child processes of the launched application.
+
+PsfLauncher now includes a json configuration setting to do this upon request.  When enabled, the launcher will detect the target application shutdown and look for any child processes.  If any are found, the user will be warned with a dialog box. When the user clicks the OK button, these processes are killed.  If the user needed to save any work, they can do that before clicking OK.
+
+Below is an example:
+
+```json
+"applications": [
+    {
+      "id": "PSFLAUNCHEROne",
+      "executable": "Sample.exe",
+      "workingDirectory": "",
+      "terminateChildren": true
+    }
+  ],
+```
+
 ## Debugging PsfLauncher
 Unlike the fixup dlls, using the release build of PsfLauncher, as well as PsfRuntime, will always result in debugging output tbug builhat may be used to help you understand what is wrong with launching issues.  You may view this detail in any tool that captures the debug port, but for the IT Pro the easiest to use is probably the Microsoft SysInternals tool DbgView.
 
