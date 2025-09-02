@@ -1,10 +1,14 @@
 SysInternals DebugView may be used when the PSF is present.  It typically is useful to diagnose launching issues, including any scripts requested to be run by the launcher.  Separately, debugging may also be accomplished with PsfTraceFixup/PsfMonitor or with SystemInternals Process Monitor.
 
-The PSF is written to output information in certain situations to the debug console port.  This information is easily viewed by running the SystemInternals tool '_DebugView_'.  DebugView is typically run from outside of the container to monitor what the PSF is doing. Other software also uses the debug port and their events may be intermixed with those of the PSF, but the PSF entries are generally recognizable once you have viewed some of it.  For example, the Microsoft AppInstaller GUI used to install UWP/MSIX packages emits events to this port.
+The PSF will write information in certain situations to the debug console port.  This information is easily viewed by running the SystemInternals tool '_DebugView_'.  DebugView is typically run from outside of the container to monitor what the PSF is doing. Other software also uses the debug port and their events may be intermixed with those of the PSF, but the PSF entries are generally recognizable once you have viewed some of it.  For example, the Microsoft AppInstaller GUI used to install UWP/MSIX packages emits events to this port.  You can also save the captured output in DebugView to a file, and view the file using '_ParsePsfDebugLog_', a free tool from TMurgent that is part of the '_TMEditX Tools_' package, which makes the voluminous output more understandable.
 
 The primary use of debugging an MSIX package that contains the PSF is to monitor the actions of PsfLauncher.  PsfLauncher always emits logging information about its activities to the debug console port.  The PsfRuntime dll, which is used in PsfLauncher and target application processes also always emit logging information about their startup and the launching of any child processes.
 
+Current Behavior:
 For performance reasons, the normal release build of PSF Fixup dlls do not emit to the console debug port. However the debug versions of those Fixup dlls emit a lot of information when used.  This is primarily of interest to a developer working on the Psf, but it might be enlightening to others to better understand their issue.
+
+Upcoming Behavior:
+In a future version of the PSF, the release build will have a config.json control over the amount of debug information produced by the release build of the PSF.  This will allow you to select the amount of debugging you would like when building your package.  A value of 1 only outputs exceptions triggered in the PSF, while 2 outputs what the release build had before, that is information about the PsfLauncher and PsfRuntime activities.  A value of 4 provides the level of output previously seen in the Debug build.  There is also a level of 7 which is the maximum level and useful only when debugging PSF code itself.  A value of 0 disables all logging, but this is not recommended.
 
 Below is a typical startup of a MSIX package with the PSF:
 
