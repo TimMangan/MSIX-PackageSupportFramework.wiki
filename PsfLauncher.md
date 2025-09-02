@@ -223,6 +223,25 @@ Below is an example:
   ],
 ```
 
+## Prevent Multiple Instances
+Certain applications will fail if more than one instance is running.  To prevent that, you may add an extra control to the Psflauncher configuration that will look to see if there is already a copy of the target application running in the user session before launching it.
+
+If there is already a copy, the PsfLauncher will issue a dialog box to inform the user instead of launching the target application.
+
+Below is an example:
+
+```json
+"applications": [
+    {
+      "id": "PSFLAUNCHEROne",
+      "executable": "Sample.exe",
+      "arguments": "/optionSetting",
+      "workingDirectory": "",
+      "preventMultipleInstances": true
+    }
+  ],
+```
+
 ## Debugging PsfLauncher
 Unlike the fixup dlls, using the release build of PsfLauncher, as well as PsfRuntime, will always result in debugging output tbug builhat may be used to help you understand what is wrong with launching issues.  You may view this detail in any tool that captures the debug port, but for the IT Pro the easiest to use is probably the Microsoft SysInternals tool DbgView.
 
