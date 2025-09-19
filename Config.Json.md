@@ -6,12 +6,19 @@ While an XML file may have been more conventional for this kind of purpose, Micr
 ## Use of RegEx
 Many of the values in the json file utilize a RegEx pattern syntax which might be unfamiliar to many.  This syntax is often confusing to those not used to working with it and they may incorrectly assume it is standard cmd shell wildcard syntaxes in use.  There are several flavors of regex defined, and the PSF utilizes the ECML (aka javaScript) flavor of the syntax.  While the flavors are generally quite close, each flavor has quirks and you need to be sure to use the right flavor.  The website [RegEx101](https://regex101.com/) is an excellent site to test a regex pattern against potential input strings.  The site will not only let you know what matches occur against your input strings, it will also help you to understand the meaning of your test pattern.
 
-The `config.json` file consists of two high level entries, `applications` and `processes`.  Each consist of arrays.
+The `config.json` file consists of top level entries, and two arrays: `applications` and `processes`.  
+
+## Top Level Entries
+`enableReportError` is a boolean value that defaults to true.  This was to control what happens in a scripting error, but is now obsolete.
+
+`debugLevel` is a numeric value that controls the amount of debug logging that the PSF will output to the debug console port.  
+You can use a tool like DebugView to see the content (possibly saving for the community tool ParsePsfDebugLog to help with the viewing).
+The values are defined as:
+
 
 ## Applications
 The `applications' entry is an array of `application` values.
-T
-he PsfLauncher processes (via PsfRuntime) use these values to find an application entry that matches the Id of their application.  This matching is not done by using the name of the PsfLauncher process, but instead of the AppID of the process running in the container.  This AppID is referenced in the AppXManifest file of the package as the `Id` of an application entry of the manifest.
+The PsfLauncher processes (via PsfRuntime) use these values to find an application entry that matches the Id of their application.  This matching is not done by using the name of the PsfLauncher process, but instead of the AppID of the process running in the container.  This AppID is referenced in the AppXManifest file of the package as the `Id` of an application entry of the manifest.
 
 For more information on how the launcher locates and interprets this configuration, see the wiki documentation on [PsfLauncher](https://github.com/TimMangan/MSIX-PackageSupportFramework/wiki/PsfLauncher).
 
