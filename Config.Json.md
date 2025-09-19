@@ -14,7 +14,18 @@ The `config.json` file consists of top level entries, and two arrays: `applicati
 `debugLevel` is a numeric value that controls the amount of debug logging that the PSF will output to the debug console port.  
 You can use a tool like DebugView to see the content (possibly saving for the community tool ParsePsfDebugLog to help with the viewing).
 The values are defined as:
+| Value | Purpose|
+| -------- | ----------- |
+| 0 | Disable all debug output |
+| 1 | Exceptions only |
+| 2 | Process launching debug only |
+| 3 | Add Runtime Intercept Basic level |
+| 4 | Add Runtime Intercept Intermediate level |
+| 9 | Maximum level output |
 
+We recommend using level 2 to start, which is the default, and advancing to level 4 when more information is needed.  
+
+Prior to adding this feature, you would use the debug build of the PSF in order to get logging of the runtime intercepts.  All logging is now available in the release build and you only need to modify this setting.
 
 ## Applications
 The `applications' entry is an array of `application` values.
